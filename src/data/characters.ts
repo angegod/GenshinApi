@@ -789,11 +789,29 @@ let characters:characters[]= [
         "element":"Wind",
         "rarity":5
     },{
+        "charId":"10000129",
+        "name":"Lohen",
+        "cn_name":"洛恩",
+        "element":"Ice",
+        "rarity":5
+    },{
         "charId":"10000130",
         "name":"Linnea"  ,
         "cn_name":"莉奈婭",
         "element":"Rock",
         "rarity":5
+    },{
+        "charId":"10000131",
+        "name":"Nicole"  ,
+        "cn_name":"尼可",
+        "element":"Fire",
+        "rarity":5
+    },{
+        "charId":"10000132",
+        "name":"Prune"  ,
+        "cn_name":"布倫妮",
+        "element":"Wind",
+        "rarity":4
     }
 ];
 
