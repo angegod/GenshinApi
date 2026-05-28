@@ -14,7 +14,7 @@ let AffixName:AffixItem[]=[{
     type:'hp',
     name:'生命值',
     percent:false,
-    range:[209.13,239,269.88,298.75],
+    range:[209,239,269,299],
     isMain:false
 },{
     fieldName:'FIGHT_PROP_HP_PERCENT',
