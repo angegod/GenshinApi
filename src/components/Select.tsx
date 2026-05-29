@@ -332,14 +332,16 @@ const StandardSelect=React.memo(()=>{
         //檢查只會出現在主詞條的詞條種類是否選擇
         const isMainSelect = selfStand.some((s:selfStandItem) => target.main.includes(s.name));
         const isMainAffix = target.main.includes(selectAffix);
+        const isDualAffix = isMainAffix && target.sub.includes(selectAffix);
+
         //如果該詞條沒有出現在arr裡則加入 反之則移除
         if(!selfStand.some((s:selfStandItem) => s.name === selectAffix)){
             //如果為預設選項則不予選擇
             if(selectAffix===undefined)
                 return;
 
-            //如果主詞條已經有一個被勾選了 其餘皆不可以勾選 除非取消
-            if(isMainSelect && isMainAffix)
+            //如果主詞條已經有一個被勾選了，僅當目前選項為純主詞條時才禁止
+            if(isMainSelect && isMainAffix && !isDualAffix)
                 return;
             
             let newItem={
@@ -370,6 +372,7 @@ const StandardSelect=React.memo(()=>{
             //檢查只會出現在主詞條的詞條種類是否選擇
             const isMainSelect = selfStand.some((s:selfStandItem) => target.main.includes(s.name));
             const isMainAffix = target.main.includes(m);
+            const isDualAffix = isMainAffix && target.sub.includes(m);
             return(
                 <div className='gap-1 px-1 hover:bg-stone-500 hover:text-white cursor-pointer flex flex-row items-center '
                     onClick={()=>addAffix(m)}
@@ -379,7 +382,10 @@ const StandardSelect=React.memo(()=>{
                                 checked={exists} 
                                 className='border-0 w-4 h-4 accent-[dimgrey]' 
                                 onChange={(event)=>console.log(event.target.value)}
-                                disabled={(!exists&&selfStand.length===6)||(isMainSelect&&isMainAffix)}/>
+                                disabled={!exists && (
+                                    selfStand.length === 6 ||
+                                    (isMainSelect && isMainAffix && !isDualAffix)
+                                )}/>
                     </div>
                     <div>
                         <img 
