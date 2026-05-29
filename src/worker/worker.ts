@@ -12,7 +12,9 @@ onmessage = function (event) {
     let deviation=(event.data.deviation!==undefined)?event.data.deviation:0;
     let limit:number = event.data.limit;
     let selfStand:selfStand = event.data.standard;
-    let enchanceCount:number = event.data.enchanceCount;
+    
+    
+    let enchanceCount:number = 0;
 
     //標準根據優先度升冪排列
     selfStand = selfStand.sort((a, b) => {
@@ -50,8 +52,7 @@ onmessage = function (event) {
         
     }
 
-    //計算可能的強化組合
-    let combination=findCombinations(enchanceCount,SubData.length,selectAffix,limit);
+    
     let charStandard:any=calStand(selfStand);
     //分數誤差 目前先預設少半個有效詞條
 
@@ -64,7 +65,12 @@ onmessage = function (event) {
             fieldName:SubAffixType.fieldName,
             num:Number(charStandard[SubAffixType.type])
         });
+
+        enchanceCount+=sub.count;
     });
+
+    //計算可能的強化組合
+    let combination=findCombinations(enchanceCount,SubData.length,selectAffix,limit);
 
     //將沒有被鎖住不可計算的詞條倒裝
     let MainData=charStandard[MainAffix.type];

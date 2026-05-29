@@ -26,6 +26,7 @@ import { AffixItem, PieNums, Rank, RelicDataArr, RelicDataItem, Stand, selfStand
 import updateDetailsWindow from '@/model/updateDetailsStatus';
 import ProcessBtn from '@/components/ProcessBtn';
 import { filterInvalidCombinations, findSubDatacombinations } from '@/data/combination';
+import SubAffixValueArr from '@/data/SubAffixValue';
 
 
 function Importer(){
@@ -309,28 +310,22 @@ function Importer(){
                     index:i, 
                     subaffix:typeName.name,
                     data:val, //詞條數值
-                    count:0    
+                    count:0,    
                 }
 
                 SubData.push(data);
             });
 
             //1.根據詞條配置計算出所有可能的強化組合
-            let relicSubDataCombinations = findSubDatacombinations(SubData);
+            let copySubData:SubDataItem[] = JSON.parse(JSON.stringify(SubData));
+            let SubDataCombinations = r.reliquary.appendPropIdList;
 
-            console.log('初步的強化組合',relicSubDataCombinations);
-            //2.根據強化組合排除掉違法組合
-            let possibleCount:number[] = filterInvalidCombinations(relicSubDataCombinations);
+            ensureSubData(copySubData,SubDataCombinations);
+            const ExpData = await calscore(r, standard, getLimit, copySubData);
 
-            //3.計算出可能的聖遺物配置
-            for (const p of possibleCount) {
-                let copySubData = JSON.parse(JSON.stringify(SubData));
+            let totalCount = copySubData.reduce((sum, item) => sum + item.count, 0);
 
-                ensureSubDataCount(copySubData, relicSubDataCombinations, p + 1);
-                const ExpData = await calscore(r, standard, p + 1, getLimit, copySubData);
-
-                calData[p] = ExpData;
-            }
+            calData[totalCount-1] = ExpData;
                         
             temparr.push(calData);
         }
@@ -346,55 +341,37 @@ function Importer(){
         setIsChangeAble(true);
     }
 
-    //確定特定情境下的強化次數
-    function ensureSubDataCount
-        (SubData:SubDataItem[],relicSubDataCombinations:SubDataEnchanceCombinations[],totalCount:number){
+    //確定特定情境下的強化次數 直接透過api 確定初始值與強化次數
+    function ensureSubData
+        (SubData:SubDataItem[],AppendPropsArr:number[]){
+        
+        //已經出現的詞條種類
+        let existArr :string[] = [];
 
-        let remainCount = totalCount;
-        //遍歷所有subdata
-        SubData.forEach((s,i)=>{
-            let compared = relicSubDataCombinations[i];
-            let targetAffix = AffixName.find((a)=>a.name === s.subaffix) as AffixItem;
-            //如果該詞條即為初始詞條數值 則強化次數必為0 同時將初始值指向自己data
-            if(compared.isinitVal){
-                s.count = 0;
-                s.initVal = s.data;
+        //ex:[501242, 501234, 501224, 501203, 501223, 501203, 501222, 501202, 501222]
+
+        for(var i = 0;i<AppendPropsArr.length;i++){
+            let appendPropsItem = SubAffixValueArr.find((a)=>a.id === AppendPropsArr[i]);
+            let affixItem = AffixName.find((a)=>a.fieldName === appendPropsItem?.propType);
+
+            let targetSubDataItem = SubData.find((s)=>s.subaffix === affixItem?.name);
+
+            //如果這個詞條種類是首次看到
+            if(existArr.findIndex((e)=>e === appendPropsItem?.propType) === -1){
+                existArr.push(appendPropsItem!.propType);
+
+                //給予初始值
+                targetSubDataItem!.initVal = 
+                    (affixItem!.percent)
+                        ?Number((appendPropsItem!.propValue * 100).toFixed(2))
+                        :appendPropsItem!.propValue;
+            }else{
+                //將其強化次數+1
+                targetSubDataItem!.count += 1;
             }
-            else if(compared.combinations){ //如果該陣列的強度一致 則根據陣列內部單個item長度減一 給予count
-                // 找出內部陣列最大長度
-                const lengths = compared.combinations.map(c => c.length);
-                const maxLen = Math.max(...lengths);
-                const minLen = Math.min(...lengths);
 
-                // 強化次數 = 最大長度 - 1
-                if(maxLen === minLen){
-                    s.count = maxLen - 1;
-                    remainCount = remainCount - s.count;
-                    const minVal = Math.min(...compared.combinations.map(c => c[0]));
-                    //最後賦予初始值
-                    if(targetAffix.range)
-                        s.initVal = targetAffix?.range[minVal];
-                }
-            }
-        });
-
-
-        //第二次遍歷
-        let remainAffix = 
-            SubData.find((s,i)=>s.count === 0 && !relicSubDataCombinations[i].isinitVal && relicSubDataCombinations[i].combinations?.length!==0)
-
-        //如果有存在詞條尚未決定強化次數 
-        if(remainAffix){
-            remainAffix.count = remainCount;
-            const targetCombinations = relicSubDataCombinations.find((r)=>r.subaffix===remainAffix.subaffix)?.combinations;
-            const targetAffix = AffixName.find((a)=>a.name === remainAffix.subaffix);
-
-            if(targetCombinations && targetAffix?.range){
-                const minVal = Math.min(...targetCombinations.map(c => c[0]));
-                remainAffix.initVal = targetAffix?.range[minVal];
-            }
         }
-
+        
     }
 
 
@@ -553,7 +530,7 @@ function Importer(){
         }, 0);
     },[getHistory()]);
 
-    function calscore(relic:any,standard:selfStand,enchanceCount:number,limit:number,SubData:SubDataItem[]){
+    function calscore(relic:any,standard:selfStand,limit:number,SubData:SubDataItem[]){
         return new Promise((resolve)=>{
             let isCheck=true;
             //將獲得到聖遺物先儲存起來
@@ -569,7 +546,6 @@ function Importer(){
                 partsIndex:EquipType[relic.flat.equipType],
                 standard:standard,
                 limit:limit,
-                enchanceCount:enchanceCount
             };
             
             if(isCheck){
