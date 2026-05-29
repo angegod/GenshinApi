@@ -329,19 +329,19 @@ const StandardSelect=React.memo(()=>{
     //添加標準 目前設定先不超過六個有效 且不重複
     function addAffix(selectAffix:string){
         let target=AffixList.find((a)=>a.id===parseInt(partsIndex)) as AffixListItem;
-        //檢查只會出現在主詞條的詞條種類是否選擇
-        const isMainSelect = selfStand.some((s:selfStandItem) => target.main.includes(s.name));
-        const isMainAffix = target.main.includes(selectAffix);
-        const isDualAffix = isMainAffix && target.sub.includes(selectAffix);
-
+        
+        //檢查已選中的純主詞條是否存在
+        const isMainOnlySelected = selfStand.some((s:selfStandItem) => target.main.includes(s.name) && !target.sub.includes(s.name));
+        const isMainOnlyAffix = target.main.includes(selectAffix) && !target.sub.includes(selectAffix);
+        
         //如果該詞條沒有出現在arr裡則加入 反之則移除
         if(!selfStand.some((s:selfStandItem) => s.name === selectAffix)){
             //如果為預設選項則不予選擇
             if(selectAffix===undefined)
                 return;
 
-            //如果主詞條已經有一個被勾選了，僅當目前選項為純主詞條時才禁止
-            if(isMainSelect && isMainAffix && !isDualAffix)
+            //如果已選中的純主詞條存在，則不允許再選純主詞條
+            if(isMainOnlySelected && isMainOnlyAffix)
                 return;
             
             let newItem={
@@ -370,9 +370,8 @@ const StandardSelect=React.memo(()=>{
             const exists = selfStand.some((s:selfStandItem) => s.name === m);
             
             //檢查只會出現在主詞條的詞條種類是否選擇
-            const isMainSelect = selfStand.some((s:selfStandItem) => target.main.includes(s.name));
-            const isMainAffix = target.main.includes(m);
-            const isDualAffix = isMainAffix && target.sub.includes(m);
+            const isMainOnlySelected = selfStand.some((s:selfStandItem) => target.main.includes(s.name) && !target.sub.includes(s.name));
+            const isMainOnlyAffix = target.main.includes(m) && !target.sub.includes(m);
             return(
                 <div className='gap-1 px-1 hover:bg-stone-500 hover:text-white cursor-pointer flex flex-row items-center '
                     onClick={()=>addAffix(m)}
@@ -384,7 +383,7 @@ const StandardSelect=React.memo(()=>{
                                 onChange={(event)=>console.log(event.target.value)}
                                 disabled={!exists && (
                                     selfStand.length === 6 ||
-                                    (isMainSelect && isMainAffix && !isDualAffix)
+                                    (isMainOnlySelected && isMainOnlyAffix)
                                 )}/>
                     </div>
                     <div>
