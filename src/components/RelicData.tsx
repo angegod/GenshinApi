@@ -23,6 +23,8 @@ const RelicData=()=>{
     useEffect(() => {
         if (!RelicDataArr.length) return;
 
+        console.log('RelicDataArr:', RelicDataArr);
+
         const relicObj = RelicDataArr[relicIndex];
         if (!relicObj) return;
 
@@ -73,6 +75,8 @@ const RelicData=()=>{
         //主詞條是否要顯示百分比?
         const isMainPercent:boolean = AffixName.find((a)=>a.fieldName === targetData.relic.flat.reliquaryMainstat.mainPropId)!.percent;
         const list:any=[];
+        
+        
         targetData.relic.flat.reliquarySubstats.forEach((s:any,i:number)=>{
             let targetAffix:AffixItem|undefined = AffixName.find((a)=>a.fieldName===s.appendPropId);
             let showAffix = targetAffix!.name;
@@ -114,12 +118,19 @@ const RelicData=()=>{
                             {AffixEnchanceCount}
                         </span>
                     </div>  
-                    <div className='w-[150px] flex flex-row'>
+                    <div className='min-w-[100px] flex flex-row'>
                         <span className={`${(isBold)?'text-yellow-500 font-bold':'text-white'} text-left flex` }>{showAffix}</span>
                     </div>
-                    <div className='flex w-[70px]'>
+                    <div className='flex w-[70px]' >
                         <span className='mr-1'>:</span>
                         <span className='text-right text-white '>{s.statValue}{(targetAffix!.percent)?'%':''}</span>
+                        <span className='ml-1 text-stone-400'>
+                            {`(${
+                                targetAffix!.percent
+                                    ? Number(targetData.SubData[i].initVal).toFixed(1)
+                                    : Math.round(Number(targetData.SubData[i].initVal))
+                            }${targetAffix!.percent ? '%' : ''})`}
+                        </span>
                     </div>
                 </div>
             )
