@@ -123,7 +123,15 @@ const RelicData=()=>{
                     </div>
                     <div className='flex w-[70px]' >
                         <span className='mr-1'>:</span>
-                        <span className='text-right text-white '>{s.statValue}{(targetAffix!.percent)?'%':''}</span>
+                        <span className='text-right text-white '>
+                            {
+                                `${
+                                    targetAffix!.percent
+                                    ? Number(targetData.SubData[i].data).toFixed(1)
+                                    : Math.round(Number(targetData.SubData[i].data))
+                                }${targetAffix!.percent ? '%' : ''}`
+                            }
+                        </span>
                         <span className='ml-1 text-stone-400'>
                             {`(${
                                 targetAffix!.percent
