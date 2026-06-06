@@ -241,7 +241,7 @@ function Importer(){
 
             switch(response.data){
                 case 800:
-                    updateStatus('找不到該腳色。必須要將腳色放在展示區才可以抓到資料!!','error');
+                    updateStatus('找不到該腳色。請檢察UID輸入或腳色是否放在展示櫃上','error');
                     setIsChangeAble(true);
                     break;
                 case 801:
