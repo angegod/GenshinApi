@@ -47,14 +47,16 @@ function Footer(){
 
 
     return(
-        <div className='flex flex-row justify-center bg-[rgb(40,40,40)] min-h-[20vh] text-left [&>div]:w-4/5 max-[600px]:min-h-[30vh] max-[600px]:!flex-col'>  
-            <div className='w-4/5 mx-auto rowWrap h-fit justify-center mt-3 gap-6 max-[800px]:!flex-col max-[800px]:gap-2 max-[600px]:!justify-start max-[600px]:[&>div]:mb-1'>
-                {list}
-            </div>
-            <div className='mx-auto text-stone-500 flex flex-col [&>span]:text-left [&>span]:text-sm [&>span]:font-bold [&>span]:mt-1 py-2 max-[600px]:[&>span]:!text-sm'>
-                <span>&copy; 2026 <a href="https://home.gamer.com.tw/profile/index.php?&owner=ange0733" className="underline">Ange</a></span>
-                <span>Website created by Ange. All rights reserved.</span>
-                <span>Data latest Updated at {lastUpdateDate}</span>
+        <div className='bg-[rgb(40,40,40)] min-h-[20vh] text-left max-[600px]:min-h-[30vh] '>  
+            <div className="w-4/5 [&>div]:w-1/2 max-[600px]:[&>div]:w-full mx-auto flex flex-row flex-wrap justify-center max-[600px]:!flex-col">
+                <div className='mx-auto rowWrap h-fit justify-center mt-3 gap-6 max-[800px]:!flex-col max-[800px]:gap-2 max-[600px]:!justify-start max-[600px]:[&>div]:mb-1 max-[600px]:mx-0'>
+                    {list}
+                </div>
+                <div className='text-stone-500 flex flex-col [&>span]:text-left [&>span]:text-sm [&>span]:font-bold [&>span]:mt-1 py-2 max-[600px]:[&>span]:!text-sm'>
+                    <span>&copy; 2026 <a href="https://home.gamer.com.tw/profile/index.php?&owner=ange0733" className="underline">Ange</a></span>
+                    <span>Website created by Ange. All rights reserved.</span>
+                    <span>Data latest Updated at {lastUpdateDate}</span>
+                </div>
             </div>
         </div>
     )
