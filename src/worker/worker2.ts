@@ -100,8 +100,10 @@ onmessage = function (event) {
             //如果該詞條所獲得的強化次數為0 可以推測該數值為初始詞條數值 則直接繼承使用
             if(SubData[i].count===0)
                 total=SubData[i].data;
-            else
-                total=targetRange[1];//詞條模擬出來的總和，初始為最中間的值
+            else if(SubData[i].initVal!==undefined)
+                total = SubData[i].initVal;//詞條模擬出來的總和
+            else 
+                total = targetRange[1];//如果沒有初始值 就用理論第二小值當作初始值
             
             el.forEach((num)=>total+=targetRange[num]);
 
@@ -123,7 +125,8 @@ onmessage = function (event) {
                 index:newSubaffix.length,
                 subaffix:SubData[i].subaffix,
                 data:parseFloat(total.toFixed(1)),
-                count:randomCombination[i]
+                count:randomCombination[i],
+                initVal:(SubData[i].initVal!==undefined)?Number(SubData[i].initVal.toFixed(1)):undefined
             });
             
         });

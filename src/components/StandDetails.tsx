@@ -16,7 +16,17 @@ const StandDetails=React.memo(()=>{
     if(standDetails!==undefined&&standDetails.length!==0){
         const showLock = (standDetails.filter((s:selfStandItem)=>s.SelectPriority! > 0).length > 0)?true:false;
         const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
-        const list=standDetails.map((s:selfStandItem)=>{
+        
+        //如果是從importer 過來的要排序
+        const sortedDetails = [...standDetails].sort((a:selfStandItem, b:selfStandItem) => {
+            if ((a.SelectPriority ?? 0) === 0 && (b.SelectPriority ?? 0) === 0) {
+                return 0; // 都沒有鎖定，保持原順序
+            } else {
+                return (a.SelectPriority ?? 0) - (b.SelectPriority ?? 0); // 有鎖定的放前面，依照鎖定順序排序
+            }
+        });    
+
+        const list=sortedDetails.map((s:selfStandItem)=>{
             
             return(
                 <div className='flex flex-row' key={'StandDetails_'+s.name}>

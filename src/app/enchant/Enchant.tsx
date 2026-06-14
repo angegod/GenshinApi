@@ -471,12 +471,19 @@ const DataList=React.memo(({standDetails,data,title}:DataListInterface)=>{
             let markcolor="";
             var targetAffix = AffixName.find((a)=>a.name===d.subaffix);
             let isBold=(standDetails.find((st)=>st.name===d.subaffix)!==undefined)?true:false;
+            
             let showData = undefined;
+            let showInitVal = undefined;
             //檢查是否要顯示%數
-            if(targetAffix!.percent&&!d.data.toString().includes('%'))
-                showData=d.data+'%';
-            else
-                showData=d.data;
+            if(targetAffix!.percent&&!d.data.toString().includes('%')){
+                showData = d.data+'%';
+                showInitVal = Number(d.initVal?.toFixed(1)).toString() + '%';
+            }
+            else{
+                showData = d.data;
+                showInitVal = Number(d.initVal?.toFixed(1)).toString();
+            }
+
     
             switch(d.count){
                 case 0:
@@ -515,7 +522,14 @@ const DataList=React.memo(({standDetails,data,title}:DataListInterface)=>{
                     <div className='w-[120px] flex flex-row'>
                         <span className={`${(isBold)?'text-yellow-500 font-bold':'text-white'} text-left flex` }>{d.subaffix}</span>
                     </div>
-                    <span className='flex w-[70px]'>:<span className='ml-2 text-white '>{showData}</span></span>
+                    <div className='flex flex-row'>
+                        <span className='flex w-[60px]'>:<span className='ml-2 text-white'>{showData}</span></span>
+                        {
+                            (d.initVal!==undefined)                            
+                                ?<span className='flex w-[60px] ml-2'><span className='ml-1 text-stone-400'>{`(${showInitVal})`}</span></span>
+                                :null
+                        }
+                    </div>
                 </div>
                 
             )
