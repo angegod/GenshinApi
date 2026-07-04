@@ -868,6 +868,7 @@ function Importer(){
             <Tooltip id="ImporterHint" 
                     place='right-start'
                     arrowColor='gray'
+                    style={{zIndex:100}}
                     render={()=><HintImporter/>}
                     clickable={true}/>
             <Tooltip id="ParamsHint" 
