@@ -11,13 +11,15 @@ interface updateDetailsItem {
 
 let updateDetails:updateDetailsItem = {
     type:"Importer",
-    updateKey:'Genshin_20260529',
+    updateKey:'Genshin_20260705',
     updateType:'GenshinUpdateDetails',
-    updateDate: new Date('2026-05-29'),
-    updateTitle:"聖遺物重洗模擬器 原神6.6更新公告",
+    updateDate: new Date('2026-07-05'),
+    updateTitle:"聖遺物重洗模擬器 原神6.7更新公告",
     updateContent:[
-        "新增6.6腳色:洛恩、尼可、布倫妮",
-        "修正手動輸入有效詞條選擇篩選問題"
+        "新增6.7腳色:桑多涅",
+        "優化聖遺物初始值計算方式",
+        "聖遺物顯示初始值功能",
+        "新增愚人眾腳色代號關鍵字支援"
     ]
 };
 

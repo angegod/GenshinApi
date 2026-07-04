@@ -4,6 +4,7 @@ interface characters {
     cn_name:string,
     element:"Fire"|"Ice"|"Wind"|"Electric"|"Water"|"Rock"|"Grass",
     rarity:4 | 5,
+    keywords?:string[]
 }
 
 let characters:characters[]= [
@@ -152,6 +153,7 @@ let characters:characters[]= [
         "name": "Tartaglia",
         "cn_name": "達達利亞",
         "element": "Water",
+        "keywords":["公子","Childe"],
         "rarity": 5
     },
     {
@@ -439,6 +441,7 @@ let characters:characters[]= [
         "name": "Wanderer",
         "cn_name": "流浪者",
         "element": "Wind",
+        "keywords":["Scaramouche","散兵"],
         "rarity": 5
     },
     {
@@ -586,7 +589,8 @@ let characters:characters[]= [
         "name": "Arlecchino",
         "cn_name": "阿蕾奇諾",
         "element": "Fire",
-        "rarity": 5
+        "rarity": 5,
+        "keywords":["僕人","The Knave"]
     },
     {
         "charId": "10000097",
@@ -769,6 +773,7 @@ let characters:characters[]= [
         "name":"Columbina",
         "cn_name":"哥倫比婭",
         "element":"Water",
+        "keywords":["少女"],
         "rarity":5
     },{
         "charId":"10000126",
@@ -812,6 +817,13 @@ let characters:characters[]= [
         "cn_name":"布倫妮",
         "element":"Wind",
         "rarity":4
+    },{
+        "charId":"10000133",
+        "name":"MarionetteNew"  ,
+        "cn_name":"桑多涅",
+        "element":"Ice",
+        "keywords":["木偶","Sandrone"],
+        "rarity":5
     }
 ];
 

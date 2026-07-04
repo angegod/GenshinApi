@@ -840,9 +840,15 @@ function Importer(){
                     place="right-start"
                     arrowColor='gray' 
                     render={()=>
-                        <div className='flex flex-col'>
-                            <span className='text-white'>選擇指定腳色，可以使用中文或英文關鍵字</span>
-                            <span className='text-white'>例如:霄宮&rarr;Yoimiya</span>
+                        <div className='flex flex-col gap-2 max-w-[300px]'>
+                            <div className='flex flex-col'>
+                                <span className='text-white'>選擇指定腳色，可以使用中文、英文關鍵字</span>
+                                <span className='text-white'>例如:霄宮&rarr;Yoimiya</span>
+                            </div>
+                            <div className='flex flex-col'>
+                                <span className='text-white'>如果該腳色是現任或前任愚人眾執行官，則代號以及相關英文名子也可以支援</span>
+                                <span className='text-white'>例如:桑多涅&rarr;Sandrone,木偶</span>
+                            </div>
                         </div>
                     }/>
             <Tooltip id="HistoryHint"  

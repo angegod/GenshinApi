@@ -210,6 +210,7 @@ interface optionsItem {
     value: string;
     label: string;
     engLabel: string;
+    keywords: string[];
     icon: string;
 }
 
@@ -220,6 +221,7 @@ const CharSelect = React.memo(() => {
         value: c.charId,
         label: c.cn_name,
         engLabel: c.name,
+        keywords: c.keywords || [],
         icon: `https://enka.network/ui/UI_AvatarIcon_${c.name}.png`
     }));
 
@@ -255,7 +257,8 @@ const CharSelect = React.memo(() => {
         const lowerInput = inputValue.toLowerCase();
         return (
             option.data.label.toLowerCase().includes(lowerInput) ||
-            option.data.engLabel.toLowerCase().includes(lowerInput)
+            option.data.engLabel.toLowerCase().includes(lowerInput)||
+            option.data.keywords.some(keyword => keyword.toLowerCase().includes(lowerInput))
         );
     };
 
