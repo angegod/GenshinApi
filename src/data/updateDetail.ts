@@ -18,6 +18,7 @@ let updateDetails:updateDetailsItem = {
     updateContent:[
         "新增6.7腳色:桑多涅",
         "優化聖遺物初始值計算方式",
+        "增強聖遺物重洗翻盤機率計算準確度",
         "聖遺物顯示初始值功能",
         "新增愚人眾腳色代號關鍵字支援"
     ]
