@@ -12,7 +12,7 @@ const Result = React.memo(() => {
         if (ExpRate !== undefined && Rrank !== undefined && PieNums !== undefined && Rscore !== undefined) {
             return (
                 <div className={`${(ExpRate !== undefined) ? '' : 'hidden'} Result`}>
-                    <div className='flex flex-col w-fit max-[500px]:mx-auto'>
+                    <div className='flex flex-col w-fit max-[700px]:mx-auto'>
                         <div className={`${(ExpRate !== undefined) ? '' : 'hidden'} mt-2 flex flex-row items-center`}>     
                             <div className='text-white flex flex-row'>
                                 <span>聖遺物評級:</span>
@@ -34,7 +34,7 @@ const Result = React.memo(() => {
                             <span className='text-white'>該遺器不符合重洗條件!!</span>
                         </div>
                     </div>
-                    <div className='w-fit flex flex-row mt-2 max-[500px]:mx-auto'>
+                    <div className='w-fit flex flex-row mt-2 max-[700px]:mx-auto'>
                         <Pie PieNums={PieNums} />
                     </div>
                     <Tooltip id="ExpRateHint"  

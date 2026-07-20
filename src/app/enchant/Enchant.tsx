@@ -227,10 +227,11 @@ const Enchant=React.memo(()=>{
 
                 //如果該次強化超過原有分數 則成功次數+1
                 if(simulatorData.oldData!==null){ //第二次強化以後
-                    if(parseInt(event.data.relicscore) > simulatorData.oldData.relicscore)
+                    if(parseInt(event.data.relicscore) > Number(simulatorData.oldData.relicscore))
                         setSuccessCount((c)=>c+=1);
                 }else{ //第一次模擬
-                    if(parseInt(event.data.relicscore) > Rscore)
+                    console.log('第一次模擬',parseInt(event.data.relicscore),Rscore);
+                    if(parseInt(event.data.relicscore) > Number(Rscore))
                         setSuccessCount((c)=>c+=1);
                 }
             };           

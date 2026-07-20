@@ -463,7 +463,7 @@ const RelicSelect=()=>{
             const reliclink = `https://enka.network/ui/${icon}.png`;
     
             return(
-                <div className={`rounded-[50px] mx-2 mb-2 cursor-pointer p-2 border-[3px] max-[500px]:mx-1 max-[500px]:p-1 max-[500px]:border-[2px] ${(relicIndex === i)?"border-yellow-600":"border-gray-300"}`} 
+                <div className={`rounded-[50px] mb-2 cursor-pointer p-2 border-[3px] max-[700px]:mx-1 max-[700px]:p-1 max-[700px]:border-[2px] ${(relicIndex === i)?"border-yellow-600":"border-gray-300"}`} 
                     key={'RelicSelect'+i}
                     onClick={()=>setRelicIndex(i)}>
                     <LazyImage 
@@ -477,7 +477,7 @@ const RelicSelect=()=>{
         })
     
         return(
-            <div className='w-4/5 flex flex-col pt-1 max-[500px]:w-full'>
+            <div className='w-4/5 flex flex-col pt-1 max-[700px]:w-full'>
                 <div className='flex flex-row items-baseline max-[500px]:w-full max-[500px]:mx-auto'>
                     <span className='text-red-600 font-bold text-lg'>聖遺物匹配結果</span>
                     <div className='hintIcon ml-2 overflow-visible'
@@ -485,7 +485,7 @@ const RelicSelect=()=>{
                         <span className='text-white'>?</span>
                     </div>
                 </div>
-                <div className='flex flex-row flex-wrap max-[500px]:justify-between my-2 max-[900px]:w-[100%]'>
+                <div className='flex flex-row flex-wrap gap-3 max-[700px]:gap-2 my-2 max-[900px]:w-[100%]'>
                     {list}
                 </div>
             </div>
