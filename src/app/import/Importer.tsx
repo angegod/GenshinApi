@@ -185,8 +185,11 @@ function Importer(){
 
     //獲得聖遺物資料
     async function getRecord({ sendData, standard, sendlimit }: GetRecordParams){
-        
-        let apiLink=(window.location.origin==='http://localhost:3000')?`http://localhost:5000/artifact/get`:`https://expressapi-o9du.onrender.com/artifact/get`;
+        const devOrigin = process.env.NEXT_PUBLIC_DEV_ORIGIN;
+        const devServerUrl = process.env.NEXT_PUBLIC_DEV_SERVER_URL;
+        const prodServerUrl = process.env.NEXT_PUBLIC_PROD_SERVER_URL;
+
+        const apiLink = window.location.origin === devOrigin ? devServerUrl : prodServerUrl;
         let Limit = 0;
         //如果是非更新紀錄
         if(!sendData){
@@ -829,7 +832,6 @@ function Importer(){
                         <RelicData  />
                     </div>                
                     <div className={`mt-3 rowWrap w-1/2 max-[700px]:items-center max-[700px]:w-full ${(!Rscore)?'hidden':''} max-[500px]:w-4/5 max-[500px]:mx-auto`} id="resultDetails">
-                        <RelicDataModeSelect />
                         <Result />
                     </div>
                 </div>:null
