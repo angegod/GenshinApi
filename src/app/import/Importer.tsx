@@ -185,11 +185,11 @@ function Importer(){
 
     //獲得聖遺物資料
     async function getRecord({ sendData, standard, sendlimit }: GetRecordParams){
-        const devOrigin = process.env.NEXT_PUBLIC_DEV_ORIGIN;
-        const devServerUrl = process.env.NEXT_PUBLIC_DEV_SERVER_URL;
-        const prodServerUrl = process.env.NEXT_PUBLIC_PROD_SERVER_URL;
+        const devOrigin = process.env.NEXT_PUBLIC_DEV_ORIGIN ?? "";
+        const devServerUrl = process.env.NEXT_PUBLIC_DEV_SERVER_URL ?? "";
+        const prodServerUrl = process.env.NEXT_PUBLIC_PROD_SERVER_URL ?? "";
 
-        const apiLink = window.location.origin === devOrigin ? devServerUrl : prodServerUrl;
+        const apiLink = window.location.origin === devOrigin ? devServerUrl : prodServerUrl ;
         let Limit = 0;
         //如果是非更新紀錄
         if(!sendData){
