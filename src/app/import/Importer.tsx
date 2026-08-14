@@ -25,7 +25,7 @@ import HintParams from '@/components/Hint/HintParams';
 import { AffixItem, PieNums, Rank, RelicDataArr, RelicDataItem, Stand, selfStand, selfStandItem, sendData, SubData, SubDataItem, historyData, SubDataEnchanceCombinations } from '@/data/RelicData';
 import updateDetailsWindow from '@/model/updateDetailsStatus';
 import ProcessBtn from '@/components/ProcessBtn';
-import { filterInvalidCombinations, findSubDatacombinations } from '@/data/combination';
+import sendMessage from '@/model/discordServer';
 import SubAffixValueArr from '@/data/SubAffixValue';
 
 
@@ -189,6 +189,12 @@ function Importer(){
         const devServerUrl = process.env.NEXT_PUBLIC_DEV_SERVER_URL ?? "";
         const prodServerUrl = process.env.NEXT_PUBLIC_PROD_SERVER_URL ?? "";
 
+        /*await sendMessage({
+            sendData: sendData,
+            standard: standard,
+            sendlimit: sendlimit
+        });*/
+
         const apiLink = window.location.origin === devOrigin ? devServerUrl : prodServerUrl ;
         let Limit = 0;
         //如果是非更新紀錄
@@ -332,10 +338,10 @@ function Importer(){
                         
             temparr.push(calData);
         }
-        console.log('計算完成的聖遺物資料',temparr);
+        console.log('計算完成的聖遺物資料',JSON.stringify(temparr));
         //如果是剛查詢完的 則改成可以儲存
-        updateStatus('資料顯示完畢',"success");  
-    
+        updateStatus('資料顯示完畢',"success");
+
         RelicDataArrRef.current = temparr;
         showLimit.current = getLimit;
         setRelicIndex(0);
@@ -553,6 +559,7 @@ function Importer(){
             
             if(isCheck){
                 showStatus('數據計算處理中......','process');
+
                 worker.postMessage(postData);
 
                 // 接收 Worker 返回的訊息

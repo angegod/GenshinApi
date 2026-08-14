@@ -3,9 +3,10 @@ import { Tooltip } from 'react-tooltip';
 import { PieChart } from '@mui/x-charts/PieChart';
 import SiteContext from '@/context/SiteContext';
 import { Rank } from '@/data/RelicData';
+import EffectiveAffixLimit from './EffectiveAffixLimit';
 
 const Result = React.memo(() => {
-    const { ExpRate, Rrank, PieNums, Rscore } = useContext(SiteContext);
+    const { ExpRate, Rrank, PieNums, Rscore , mode} = useContext(SiteContext);
     const hue = ExpRate * 120;
     const bgColor =`hsl(${hue}, 100%, 50%)`;
     const renderContent = useMemo(() => {
@@ -13,6 +14,7 @@ const Result = React.memo(() => {
             return (
                 <div className={`${(ExpRate !== undefined) ? '' : 'hidden'} Result`}>
                     <div className='flex flex-col w-fit max-[700px]:mx-auto'>
+                        <EffectiveAffixLimit />
                         <div className={`${(ExpRate !== undefined) ? '' : 'hidden'} mt-2 flex flex-row items-center`}>     
                             <div className='text-white flex flex-row'>
                                 <span>聖遺物評級:</span>
