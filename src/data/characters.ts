@@ -824,6 +824,18 @@ let characters:characters[]= [
         "element":"Ice",
         "keywords":["木偶","Sandrone"],
         "rarity":5
+    },{
+        "charId":"10000148",
+        "name":"Alyosha"  ,
+        "cn_name":"阿羅夏",
+        "element":"Electric",
+        "rarity":4
+    },{
+        "charId":"10000150",
+        "name":"Odette"  ,
+        "cn_name":"奧黛塔",
+        "element":"Ice",
+        "rarity":5
     }
 ];
 

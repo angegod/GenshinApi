@@ -11,16 +11,12 @@ interface updateDetailsItem {
 
 let updateDetails:updateDetailsItem = {
     type:"Importer",
-    updateKey:'Genshin_20260705',
+    updateKey:'Genshin_20260816',
     updateType:'GenshinUpdateDetails',
-    updateDate: new Date('2026-07-05'),
-    updateTitle:"聖遺物重洗模擬器 原神6.7更新公告",
+    updateDate: new Date('2026-08-16'),
+    updateTitle:"聖遺物重洗模擬器 原神7.0更新公告",
     updateContent:[
-        "新增6.7腳色:桑多涅",
-        "優化聖遺物初始值計算方式",
-        "增強聖遺物重洗翻盤機率計算準確度",
-        "聖遺物顯示初始值功能",
-        "新增愚人眾腳色代號關鍵字支援"
+        "新增7.0腳色:奧黛塔、阿羅夏",
     ]
 };
 
