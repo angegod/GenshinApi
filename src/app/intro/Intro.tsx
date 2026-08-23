@@ -34,8 +34,10 @@ function Intro(){
                             className='inline'/>
                     </div>
                     <div className='answer'>
-                        <span >A:原神雖然有自定義聖遺物道具，但成本昂貴且素材不能隨時取得，更何況使用後也不能保證獲得高品質的聖遺物。</span>
-                        <span className='flex flex-row items-center'>啟聖之塵如果使用得當，可以有效降低腳色聖遺物培養成本。</span>
+                        <span >
+                            A:原神雖然有自定義聖遺物道具，但成本昂貴且素材不能隨時取得，更何況使用後也不能保證強化出高品質的聖遺物。
+                            這個時候就有借用啟聖之塵這個道具，如果使用得當，可以有效降低腳色聖遺物培養成本。
+                        </span>
                     </div>
                 </div>
                 <div className="introSub">
@@ -62,7 +64,7 @@ function Intro(){
                         <ol className='[&>li]:text-stone-400'>
                             <li><strong className='text-amber-600'>幽境危戰：</strong>最主要的獲得來源，打過指定難度或累積1200樹酯消耗可以獲得最多3根羽毛</li>
                             <li><strong className='text-amber-600'>大月卡購買：</strong>珍珠紀行跟珍珠之歌兩者購買可以均獲得1根</li>
-                            <li><strong className='text-amber-600'>地圖探索：</strong>挪德卡萊地區寶庫獎勵，各個寶庫各一根</li>
+                            <li><strong className='text-amber-600'>地圖探索：</strong>挪德卡萊、至冬地區寶庫獎勵，各個寶庫各一根</li>
                             <li><strong className='text-amber-600'>礪行修遠：</strong>每期的礪行修遠也都會給一根羽毛</li>
                             <li><strong className='text-amber-600'>不定時活動：</strong>大版本或海燈節活動也有概率送一根羽毛</li>
                         </ol>                   
