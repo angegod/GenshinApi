@@ -4,7 +4,8 @@ import AffixName, { AffixItem } from '../data/AffixName';
 import weight from '../data/weight';
 import { SubData , caltype ,selfStand} from '@/data/RelicData'; 
 import SiteContext from '../context/SiteContext';
-import Main from "./Main";
+import HintValidAffixCount from './Hint/HintValidAffixCount';
+import { Tooltip } from "react-tooltip";
 
 //顯示該聖遺物
 //1.有效詞條個數
@@ -86,15 +87,37 @@ function EffectiveAffixLimit() {
         <div className="flex flex-row [&>span]:text-white gap-1">
             <span>詞條配置:</span>
             <div className="flex flex-row gap-1">
-                <span className="text-red-400 font-bold">{current}</span>
+                <span className="font-bold" style={{ color: getProgressColor(current, ideal) }}>{current}</span>
                 <span>/</span>
-                <span className="text-red-500 font-bold">{max}</span>
+                <span className="font-bold" style={{ color: getProgressColor(max, ideal) }}>{max}</span>
                 <span>/</span>
-                <span className="text-red-600 font-bold">{ideal}</span>
+                <span className="font-bold" style={{ color: getProgressColor(ideal, ideal) }}>{ideal}</span>
             </div>
+            <div>
+                <div className='hintIcon ml-1 overflow-visible' data-tooltip-id="ValidAffixCountHint">
+                    <span className='text-white'>?</span>
+                </div>
+            </div>
+            <Tooltip
+                id="ValidAffixCountHint"
+                place="right"
+                arrowColor='gray'
+                render={() => <HintValidAffixCount />}
+                style={{ zIndex: 9999 }} 
+                />
         </div>
     )
 
+}
+
+function getProgressColor(value: number, limit: number) {
+    if (limit <= 0) {
+        return 'hsl(0, 100%, 50%)';
+    }
+
+    const ratio = Math.max(0, Math.min(value / limit, 1));
+    const acceleratedRatio = Math.sqrt(ratio);
+    return `hsl(${(1 - acceleratedRatio) * 120}, 100%, 50%)`;
 }
 
 //計算裝備權重

@@ -11,12 +11,12 @@ interface updateDetailsItem {
 
 let updateDetails:updateDetailsItem = {
     type:"Importer",
-    updateKey:'Genshin_20260816',
+    updateKey:'Genshin_20260928',
     updateType:'GenshinUpdateDetails',
-    updateDate: new Date('2026-08-16'),
-    updateTitle:"聖遺物重洗模擬器 原神7.0更新公告",
+    updateDate: new Date('2026-09-28'),
+    updateTitle:"聖遺物重洗模擬器 原神7.1更新公告",
     updateContent:[
-        "新增7.0腳色:奧黛塔、阿羅夏",
+        "新增7.1腳色:沃雅妮莎、薇斯納",
     ]
 };
 

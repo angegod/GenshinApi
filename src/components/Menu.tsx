@@ -8,7 +8,7 @@ const list=[{
     name:'聖遺物重洗模擬',
     engname:'simulator',
     image:'simulator.png',
-    mode: '手動輸入',
+    mode: '玩家手動輸入',
     description:"背包中的聖遺物"
 },{
     link:'/import',
