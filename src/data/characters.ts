@@ -825,6 +825,18 @@ let characters:characters[]= [
         "keywords":["木偶","Sandrone"],
         "rarity":5
     },{
+        "charId":"10000136",
+        "name":"Mitya",
+        "cn_name":"米提亞",
+        "element":"Electric",
+        "rarity":5
+    },{
+        "charId":"10000137",
+        "name":"Valeriy",
+        "cn_name":"瓦列里",
+        "element":"Electric",
+        "rarity":4
+    },{
         "charId":"10000140",
         "name":"Vodyanitsa",
         "cn_name":"沃雅妮莎",
