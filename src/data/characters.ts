@@ -25,7 +25,7 @@ let characters:characters[]= [
     {
         "charId": "10000005",
         "name": "PlayerBoy",
-        "cn_name": "旅行者_空(風)",
+        "cn_name": "旅行者_空",
         "element": "Wind",
         "rarity": 5
     },
@@ -39,7 +39,7 @@ let characters:characters[]= [
     {
         "charId": "10000007",
         "name": "PlayerGirl",
-        "cn_name": "旅行者_荧(風)",
+        "cn_name": "旅行者_荧",
         "element": "Wind",
         "rarity": 5
     },
@@ -849,11 +849,23 @@ let characters:characters[]= [
         "element":"Wind",
         "rarity":5
     },{
+        "charId":"10000147",
+        "name":"Danica"  ,
+        "cn_name":"達妮卡",
+        "element":"Electric",
+        "rarity":5
+    },{
         "charId":"10000148",
         "name":"Alyosha"  ,
         "cn_name":"阿羅夏",
         "element":"Electric",
         "rarity":4
+    },{
+        "charId":"10000149",
+        "name":"Anastasya"  ,
+        "cn_name":"安娜斯塔夏",
+        "element":"Ice",
+        "rarity":5
     },{
         "charId":"10000150",
         "name":"Odette"  ,

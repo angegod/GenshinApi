@@ -11,12 +11,12 @@ interface updateDetailsItem {
 
 let updateDetails:updateDetailsItem = {
     type:"Importer",
-    updateKey:'Genshin_20261107',
+    updateKey:'Genshin_20261216',
     updateType:'GenshinUpdateDetails',
-    updateDate: new Date('2026-11-07'),
-    updateTitle:"聖遺物重洗模擬器 原神7.2更新公告",
+    updateDate: new Date('2026-12-16'),
+    updateTitle:"聖遺物重洗模擬器 原神7.3更新公告",
     updateContent:[
-        "新增7.2腳色:米提亞、瓦列里",
+        "新增7.3腳色:安娜絲塔夏、達妮卡",
     ]
 };
 
