@@ -104,11 +104,11 @@ let standard :standardItems[]=[{
         percent:true
     },{
         name:'FIGHT_PROP_ATTACK',
-        data:23,
+        data:19,
         percent:false
     },{
         name:'FIGHT_PROP_ATTACK_PERCENT',
-        data:7.3,
+        data:5.8,
         percent:true
     },{
         name:'FIGHT_PROP_ELEMENT_MASTERY',
